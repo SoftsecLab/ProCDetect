@@ -1,0 +1,65 @@
+release_dir: datasets
+output_dir: outputs/experiments/significance_analysis/main/reports
+reference_method: ProCDetect (API prompts, Optimized)
+comparators:
+- Fast-DetectGPT (Monte Carlo)
+- Binoculars (Falcon3-3B)
+- Likelihood
+oracle_baselines:
+- Fast-DetectGPT (Monte Carlo)
+- Binoculars (Falcon3-3B)
+- Likelihood
+- NPR
+- DetectGPT
+- Rank
+- LogRank
+- Entropy
+- LRR
+bootstrap:
+  repetitions: 10000
+  confidence_level: 0.95
+  seed: 511
+  batch_size: 256
+workers: 1
+name: significance_analysis_main
+release: evaluation
+datasets:
+- arxiv
+- writing_prompt
+- xsum
+llms:
+- claude-3-5-sonnet-20241022
+- gpt-4o
+- gemini-2.5-flash
+- phi-4
+experiments:
+- name: ProCDetect (API prompts, Optimized)
+  result_dir: outputs/results/revise/api
+  positive_class: HWT
+- name: Fast-DetectGPT (Monte Carlo)
+  result_dir: outputs/results/fast_detect/monte_carlo_gpt_neo_self
+  positive_class: MGT
+- name: Binoculars (Falcon3-3B)
+  result_dir: outputs/results/binoculars
+  positive_class: HWT
+- name: Likelihood
+  result_dir: outputs/results/token_statistics/likelihood
+  positive_class: MGT
+- name: Rank
+  result_dir: outputs/results/token_statistics/rank
+  positive_class: HWT
+- name: LogRank
+  result_dir: outputs/results/token_statistics/logrank
+  positive_class: HWT
+- name: Entropy
+  result_dir: outputs/results/token_statistics/entropy
+  positive_class: HWT
+- name: LRR
+  result_dir: outputs/results/token_statistics/lrr
+  positive_class: HWT
+- name: DetectGPT
+  result_dir: outputs/results/perturbation/detect_gpt
+  positive_class: MGT
+- name: NPR
+  result_dir: outputs/results/perturbation/npr
+  positive_class: MGT

@@ -1,0 +1,43 @@
+name: formula_ablation_smoke
+data:
+  release_dir: datasets
+  prompt_source: api
+  datasets:
+  - arxiv
+  generators:
+  - gpt-4o
+  expected_records: 2
+reference:
+  mechanism_result_dir: outputs/experiments/mechanism_ablation/smoke/result
+  pair_id: p1_falcon3i_to_llama3i
+  required_conditions:
+  - no_correction
+  - delta_n_only
+  - delta_d_only
+  - delta_n_delta_d
+models:
+  model1_name: tiiuae/Falcon3-3B-Instruct
+  model2_name: meta-llama/Llama-3.2-3B-Instruct
+  device: cuda:0
+sampling:
+  num_samples: 10
+  time_samples: 3
+  seed: 511
+scoring:
+  alignment: cross_vocab
+  backend: optimized
+  precision: fp32
+  normalization: none
+new_variants:
+- sum_log
+- max_log
+- product_linear
+- product_sqrt
+statistics:
+  bootstrap_repetitions: 10000
+  permutation_repetitions: 10000
+  confidence_level: 0.95
+  seed: 511
+output:
+  extension_dir: outputs/experiments/formula_ablation/smoke/extension
+  report_dir: outputs/experiments/formula_ablation/smoke/report

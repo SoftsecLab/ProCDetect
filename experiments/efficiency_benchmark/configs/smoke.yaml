@@ -1,0 +1,98 @@
+benchmark:
+  workspace: efficiency_benchmark
+  data_dir: datasets
+  prompt_source: api
+  dataset: arxiv
+  llm: gpt-4o
+  text_num: 2
+  warmup_pairs: 1
+  repeats: 1
+  device: cuda:0
+  poll_interval_seconds: 0.25
+  results_dir: smoke
+methods:
+  procdetect_score:
+    kind: procdetect_score
+    model1_name: tiiuae/Falcon3-3B-Instruct
+    model2_name: meta-llama/Llama-3.2-3B-Instruct
+    num_samples: 10
+    time_samples: 3
+    seed: 511
+    denominator_mode: cross_entropy_log_abs_difference
+    token_alignment_mode: sampled_cross_vocab
+    cross_vocab_backend: optimized
+    model_paths: {}
+  procdetect_end_to_end:
+    kind: procdetect_end_to_end
+    model1_name: tiiuae/Falcon3-3B-Instruct
+    model2_name: meta-llama/Llama-3.2-3B-Instruct
+    prompt_generator: model1
+    prompt_temperature: 0.7
+    prompt_max_new_tokens: 512
+    prompt_min_words: 5
+    max_attempts: 5
+    num_samples: 10
+    time_samples: 3
+    seed: 511
+    denominator_mode: cross_entropy_log_abs_difference
+    token_alignment_mode: sampled_cross_vocab
+    cross_vocab_backend: optimized
+    model_paths: {}
+  token_statistics_shared:
+    kind: token_statistics
+    scoring_model_name: EleutherAI/gpt-neo-2.7B
+    methods:
+    - likelihood
+    - rank
+    - logrank
+    - entropy
+    - lrr
+    batch_size: 1
+    seed: 511
+    model_paths: {}
+  perturbation_shared:
+    kind: perturbation
+    mask_model_name: google-t5/t5-base
+    scoring_model_name: EleutherAI/gpt-neo-2.7B
+    methods:
+    - detect_gpt
+    - npr
+    n_perturbations: 10
+    pct_words_masked: 0.3
+    span_length: 2
+    mask_top_p: 1.0
+    max_retries: 5
+    max_length: 512
+    perturb_batch_size: 128
+    score_batch_size: 32
+    batch_size: 1
+    seed: 511
+    model_paths: {}
+  fast_detect_monte_carlo:
+    kind: fast_detect
+    sampling_model_name: EleutherAI/gpt-neo-2.7B
+    scoring_model_name: EleutherAI/gpt-neo-2.7B
+    discrepancy_mode: monte_carlo
+    monte_carlo_samples: 10000
+    seed: 511
+    model_paths: {}
+  binoculars_falcon3_3b:
+    kind: binoculars
+    observer_model_name: tiiuae/Falcon3-3B-Base
+    performer_model_name: tiiuae/Falcon3-3B-Instruct
+    max_length: 512
+    torch_dtype: bfloat16
+    batch_size: 4
+    seed: 511
+    model_paths: {}
+  preference_divergence_falcon3_3b:
+    kind: preference_divergence
+    base_model_name: tiiuae/Falcon3-3B-Base
+    chat_model_name: tiiuae/Falcon3-3B-Instruct
+    max_length: null
+    torch_dtype: bfloat16
+    sequential_model_loading: false
+    batch_size: 1
+    seed: 511
+    model_paths: {}
+name: efficiency_benchmark_smoke

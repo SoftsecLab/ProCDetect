@@ -1,0 +1,74 @@
+name: mechanism_ablation_main
+data:
+  release_dir: datasets
+  prompt_source: api
+  expected_records: 1000
+output:
+  result_dir: outputs/experiments/mechanism_ablation/main/result
+  report_dir: outputs/experiments/mechanism_ablation/main/report
+  log_dir: outputs/experiments/mechanism_ablation/main/log
+  checkpoint_every: 10
+datasets:
+- arxiv
+- writing_prompt
+- xsum
+llms:
+- claude-3-5-sonnet-20241022
+- gpt-4o
+- gemini-2.5-flash
+- phi-4
+model_pairs:
+- id: p1_falcon3i_to_llama3i
+  model1: tiiuae/Falcon3-3B-Instruct
+  model2: meta-llama/Llama-3.2-3B-Instruct
+  family1: falcon3
+  family2: llama3.2
+  kind: cross_family
+  alignment: cross_vocab
+- id: p2_llama3i_to_falcon3i
+  model1: meta-llama/Llama-3.2-3B-Instruct
+  model2: tiiuae/Falcon3-3B-Instruct
+  family1: llama3.2
+  family2: falcon3
+  kind: cross_family_reverse
+  alignment: cross_vocab
+- id: p3_falcon3b_to_falcon3i
+  model1: tiiuae/Falcon3-3B-Base
+  model2: tiiuae/Falcon3-3B-Instruct
+  family1: falcon3
+  family2: falcon3
+  kind: same_family
+  alignment: same_vocab
+- id: p4_llama3b_to_llama3i
+  model1: meta-llama/Llama-3.2-3B
+  model2: meta-llama/Llama-3.2-3B-Instruct
+  family1: llama3.2
+  family2: llama3.2
+  kind: same_family
+  alignment: same_vocab
+- id: p5_falcon3i_to_falcon3i
+  model1: tiiuae/Falcon3-3B-Instruct
+  model2: tiiuae/Falcon3-3B-Instruct
+  family1: falcon3
+  family2: falcon3
+  kind: identical
+  alignment: same_vocab
+- id: p6_llama3i_to_llama3i
+  model1: meta-llama/Llama-3.2-3B-Instruct
+  model2: meta-llama/Llama-3.2-3B-Instruct
+  family1: llama3.2
+  family2: llama3.2
+  kind: identical
+  alignment: same_vocab
+scoring:
+  device: cuda:0
+  num_samples: 10
+  time_samples: 3
+  precision: fp32
+  backend: optimized
+report:
+  bootstrap_repetitions: 10000
+  confidence_level: 0.95
+  cv_splits: 5
+  cv_repeats: 5
+seed: 511

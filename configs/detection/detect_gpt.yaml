@@ -1,0 +1,30 @@
+name: detect_gpt
+data_dir: datasets
+output_dir: outputs/results/perturbation
+artifact_dir: outputs/cache/perturbations/main
+datasets:
+- arxiv
+- writing_prompt
+- xsum
+llms:
+- claude-3-5-sonnet-20241022
+- gpt-4o
+- gemini-2.5-flash
+- phi-4
+methods:
+- detect_gpt
+- npr
+mask_model_name: google-t5/t5-base
+scoring_model_name: EleutherAI/gpt-neo-2.7B
+n_perturbations: 10
+pct_words_masked: 0.3
+span_length: 2
+mask_top_p: 1.0
+max_retries: 5
+max_length: 512
+text_num: 1000
+seed: 511
+device: cuda:0
+perturb_batch_size: 128
+score_batch_size: 32
+model_paths: {}

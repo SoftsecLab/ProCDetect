@@ -1,0 +1,17 @@
+name: preference_divergence_smoke
+data_dir: datasets
+output_dir: outputs/results/preference_divergence/smoke
+datasets:
+- arxiv
+llms:
+- gpt-4o
+base_model_name: meta-llama/Llama-2-13b-hf
+chat_model_name: meta-llama/Llama-2-13b-chat-hf
+max_length: null
+torch_dtype: float16
+sequential_model_loading: true
+text_num: 2
+seed: 511
+device: cuda:0
+batch_size: 1
+model_paths: {}

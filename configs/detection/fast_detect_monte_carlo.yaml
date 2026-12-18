@@ -1,0 +1,20 @@
+name: fast_detect_monte_carlo
+output_dir: outputs/results/fast_detect/monte_carlo_gpt_neo_self
+data_dir: datasets
+datasets:
+- arxiv
+- writing_prompt
+- xsum
+llms:
+- claude-3-5-sonnet-20241022
+- gpt-4o
+- gemini-2.5-flash
+- phi-4
+sampling_model_name: EleutherAI/gpt-neo-2.7B
+scoring_model_name: EleutherAI/gpt-neo-2.7B
+device: cuda:0
+text_num: 1000
+seed: 511
+discrepancy_mode: monte_carlo
+monte_carlo_samples: 10000
+model_paths: {}

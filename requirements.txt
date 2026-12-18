@@ -1,0 +1,21 @@
+# ProCDetect Dependencies
+# Note: Install PyTorch matching your hardware (CUDA/CPU) before installing requirements:
+# e.g., pip install torch --index-url https://download.pytorch.org/whl/cu124
+# or: pip install torch
+
+numpy>=2.2,<3
+scikit-learn>=1.7,<2
+pyyaml>=6,<7
+pyarrow>=16,<23
+tqdm>=4.67,<5
+transformers>=4.57,<5
+accelerate>=1.14,<2
+openai>=2.8,<3
+alive-progress>=3,<4
+sentencepiece>=0.2.2
+protobuf>=7.35.1
+pandas>=2,<3
+scipy>=1,<2
+
+# Development and testing
+pytest>=8.4,<9

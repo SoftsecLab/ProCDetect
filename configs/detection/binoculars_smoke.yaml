@@ -1,0 +1,16 @@
+name: binoculars_smoke
+data_dir: datasets
+output_dir: outputs/results/binoculars/smoke
+datasets:
+- arxiv
+llms:
+- gpt-4o
+observer_model_name: tiiuae/Falcon3-3B-Base
+performer_model_name: tiiuae/Falcon3-3B-Instruct
+max_length: 512
+torch_dtype: bfloat16
+text_num: 2
+seed: 511
+device: cuda:0
+batch_size: 4
+model_paths: {}

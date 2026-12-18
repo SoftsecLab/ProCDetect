@@ -1,0 +1,20 @@
+name: revise_falcon3_3b_smoke_transfer
+prompt_source: local/falcon3-3b-instruct
+output_dir: outputs/results/revise/falcon3_3b/transfer_smoke
+data_dir: datasets
+datasets:
+- arxiv
+llms:
+- gpt-4o
+- phi-4
+model1_name: tiiuae/Falcon3-3B-Instruct
+model2_name: meta-llama/Llama-3.2-3B-Instruct
+device: cuda:0
+text_num: 2
+num_samples: 10
+time_samples: 3
+seed: 511
+denominator_mode: cross_entropy_log_abs_difference
+token_alignment_mode: sampled_cross_vocab
+cross_vocab_backend: optimized
+model_paths: {}

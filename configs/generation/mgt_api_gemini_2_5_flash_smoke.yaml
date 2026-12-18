@@ -1,0 +1,25 @@
+name: mgt_api_gemini_2_5_flash_smoke
+source_dir: datasets
+output_dir: outputs/generated_mgt/api/gemini-2.5-flash/smoke
+mode: api
+domains:
+- arxiv
+text_num: 2
+seed: 511
+api:
+  model: gemini-2.5-flash
+  key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+  base_url: null
+  temperature: 0.7
+  max_tokens: 1024
+  timeout: 120
+  retries: 5
+  concurrency: 10
+  reasoning_effort: none
+quality:
+  mgt_min_word_ratio: 0.5
+  prompt_min_words: 5
+  max_attempts: 5
+source_model: gpt-4o
+model_paths: {}

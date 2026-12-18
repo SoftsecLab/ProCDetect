@@ -1,0 +1,44 @@
+name: divergence_analysis_smoke
+profile: problem1
+data:
+  release_dir: datasets
+  prompt_source: api
+  expected_records: 2
+output:
+  result_dir: outputs/experiments/divergence_analysis/smoke/result
+  log_dir: outputs/experiments/divergence_analysis/smoke/log
+datasets:
+- arxiv
+llms:
+- gpt-4o
+seeds:
+- 511
+conditions:
+- a1
+- a5
+models:
+  model1_name: tiiuae/Falcon3-3B-Instruct
+  model2_name: meta-llama/Llama-3.2-3B-Instruct
+  device: cuda:0
+  model_paths: {}
+sampling:
+  num_samples: 10
+  time_samples: 3
+scoring:
+  backend: kv_branch
+  continuation_batch_size: 32
+  denominator_mode: cross_entropy_log_abs_difference
+timing:
+  mode: joint_condition_equivalent
+  cuda_synchronize: true
+  record_job_wall_time: true
+evaluation_scope: multi_cell
+detail_percent: 0
+analysis:
+  release_dir: datasets
+  prompt_source: api
+  smoke_samples_per_cell: 2
+  bootstrap_repetitions: 10000
+  confidence_level: 0.95
+  similarity_model: BAAI/bge-small-en-v1.5
+  stage: paired

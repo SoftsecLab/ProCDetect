@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+outputs/
+.env
+build/
+dist/
+experiments/efficiency_benchmark/main/
+experiments/efficiency_benchmark/smoke/
+*.log
+*.tmp

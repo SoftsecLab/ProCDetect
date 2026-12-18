@@ -1,0 +1,25 @@
+name: detect_gpt_smoke
+data_dir: datasets
+output_dir: outputs/results/perturbation/smoke
+artifact_dir: outputs/cache/perturbations/smoke
+datasets:
+- arxiv
+llms:
+- gpt-4o
+methods:
+- detect_gpt
+- npr
+mask_model_name: google-t5/t5-base
+scoring_model_name: EleutherAI/gpt-neo-2.7B
+n_perturbations: 10
+pct_words_masked: 0.3
+span_length: 2
+mask_top_p: 1.0
+max_retries: 5
+max_length: 512
+text_num: 2
+seed: 511
+device: cuda:0
+perturb_batch_size: 128
+score_batch_size: 32
+model_paths: {}

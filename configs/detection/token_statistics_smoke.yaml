@@ -1,0 +1,19 @@
+name: token_statistics_smoke
+data_dir: datasets
+output_dir: outputs/results/token_statistics/smoke
+datasets:
+- arxiv
+llms:
+- gpt-4o
+methods:
+- likelihood
+- rank
+- logrank
+- entropy
+- lrr
+scoring_model_name: EleutherAI/gpt-neo-2.7B
+text_num: 2
+seed: 511
+device: cuda:0
+batch_size: 1
+model_paths: {}

@@ -1,0 +1,24 @@
+name: mgt_api_claude_3_5_sonnet_smoke
+source_dir: datasets
+output_dir: outputs/generated_mgt/api/claude-3-5-sonnet-20241022/smoke
+mode: api
+domains:
+- arxiv
+text_num: 2
+seed: 511
+api:
+  model: claude-3-5-sonnet-20241022
+  key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+  base_url: null
+  temperature: 0.7
+  max_tokens: 1024
+  timeout: 120
+  retries: 5
+  concurrency: 10
+quality:
+  mgt_min_word_ratio: 0.5
+  prompt_min_words: 5
+  max_attempts: 5
+source_model: gpt-4o
+model_paths: {}

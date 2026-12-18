@@ -1,0 +1,31 @@
+name: attribution_analysis_main
+data:
+  release_dir: datasets
+  prompt_source: api
+  expected_records: 1000
+  datasets:
+  - arxiv
+  - writing_prompt
+  - xsum
+  generators:
+  - claude-3-5-sonnet-20241022
+  - gpt-4o
+  - gemini-2.5-flash
+  - phi-4
+  full_method_result_dir: outputs/experiments/prompt_ablation/main/result/c2_reconstructed_prompt
+models:
+  model1_name: tiiuae/Falcon3-3B-Instruct
+  model2_name: meta-llama/Llama-3.2-3B-Instruct
+  device: cuda:0
+sampling:
+  num_samples: 10
+  time_samples: 3
+  seed: 511
+statistics:
+  bootstrap_repetitions: 10000
+  confidence_level: 0.95
+  seed: 511
+  batch_size: 256
+output:
+  result_dir: outputs/experiments/attribution_analysis/main/result
+  report_dir: outputs/experiments/attribution_analysis/main/report

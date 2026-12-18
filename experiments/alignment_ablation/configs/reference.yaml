@@ -1,0 +1,42 @@
+name: alignment_ablation_main
+profile: full
+data:
+  release_dir: datasets
+  prompt_source: api
+  expected_records: 1000
+output:
+  result_dir: outputs/experiments/alignment_ablation/main/result
+  log_dir: outputs/experiments/alignment_ablation/main/log
+  detail_percent: 1
+datasets:
+- arxiv
+- writing_prompt
+- xsum
+llms:
+- claude-3-5-sonnet-20241022
+- gpt-4o
+- gemini-2.5-flash
+- phi-4
+seeds:
+- 511
+conditions:
+- a0
+- a1
+- a2
+- a3
+- a4
+models:
+  model1_name: tiiuae/Falcon3-3B-Instruct
+  model2_name: meta-llama/Llama-3.2-3B-Instruct
+  device: cuda:0
+  model_paths: {}
+sampling:
+  num_samples: 10
+  time_samples: 3
+scoring:
+  backend: kv_branch
+  continuation_batch_size: 32
+  denominator_mode: cross_entropy_log_abs_difference
+analysis:
+  phase: reference
+  reference_dir: outputs/experiments/alignment_ablation/main/result

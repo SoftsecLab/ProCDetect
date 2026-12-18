@@ -1,0 +1,21 @@
+name: prompt_reconstruction_main_local_falcon3_7b
+data_dir: datasets
+prompt_source: local/falcon3-7b-instruct
+mode: local
+device: cuda:0
+text_num: 1000
+datasets:
+- arxiv
+- writing_prompt
+- xsum
+llms:
+- claude-3-5-sonnet-20241022
+- gpt-4o
+- gemini-2.5-flash
+- phi-4
+local:
+  model_name: tiiuae/Falcon3-7B-Instruct
+  temperature: 0.7
+  max_new_tokens: 512
+  torch_dtype: float16
+output_dir: outputs/generated_prompts/local/falcon3-7b-instruct

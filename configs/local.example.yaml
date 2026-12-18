@@ -1,0 +1,5 @@
+# Manually merge model_paths into the selected config (inside scoring/models
+# for experiments that use those sections). This file is not auto-loaded.
+model_paths:
+  tiiuae/Falcon3-3B-Instruct: /path/to/Falcon3-3B-Instruct
+  meta-llama/Llama-3.2-3B-Instruct: /path/to/Llama-3.2-3B-Instruct

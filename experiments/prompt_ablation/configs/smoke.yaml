@@ -1,0 +1,33 @@
+name: prompt_ablation_smoke
+data:
+  release_dir: datasets
+  prompt_source: api
+  expected_records: 2
+output:
+  result_dir: outputs/experiments/prompt_ablation/smoke/result
+  log_dir: outputs/experiments/prompt_ablation/smoke/log
+  resume: true
+datasets:
+- arxiv
+llms:
+- gpt-4o
+conditions:
+- c0_same_m1_nll
+- c1_null_prompt
+- c2_reconstructed_prompt
+- c3_mismatched_prompt
+- c4_shared_generation_instruction
+- c5_hwt_shared_prompt
+- c5_mgt_shared_prompt
+scoring:
+  model1_name: tiiuae/Falcon3-3B-Instruct
+  model2_name: meta-llama/Llama-3.2-3B-Instruct
+  device: cuda:0
+  num_samples: 10
+  time_samples: 3
+  denominator_mode: cross_entropy_log_abs_difference
+  token_alignment_mode: sampled_cross_vocab
+  cross_vocab_backend: optimized
+  sampling_seed_mode: per_record_common
+  model_paths: {}
+seed: 511

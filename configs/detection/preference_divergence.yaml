@@ -1,0 +1,22 @@
+name: preference_divergence
+data_dir: datasets
+output_dir: outputs/results/preference_divergence
+datasets:
+- arxiv
+- writing_prompt
+- xsum
+llms:
+- claude-3-5-sonnet-20241022
+- gpt-4o
+- gemini-2.5-flash
+- phi-4
+base_model_name: meta-llama/Llama-2-13b-hf
+chat_model_name: meta-llama/Llama-2-13b-chat-hf
+max_length: null
+torch_dtype: float16
+sequential_model_loading: true
+text_num: 1000
+seed: 511
+device: cuda:0
+batch_size: 1
+model_paths: {}

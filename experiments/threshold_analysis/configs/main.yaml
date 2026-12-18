@@ -1,0 +1,54 @@
+name: threshold_analysis_main
+data:
+  release_dir: datasets
+  expected_records: 1000
+  datasets:
+  - arxiv
+  - writing_prompt
+  - xsum
+  generators:
+  - claude-3-5-sonnet-20241022
+  - gpt-4o
+  - gemini-2.5-flash
+  - phi-4
+  prompt_source_result_dirs:
+    api: outputs/results/revise/api
+    falcon3_3b: outputs/results/revise/falcon3_3b
+    falcon3_7b: outputs/results/revise/falcon3_7b
+  primary_prompt_source: api
+protocol:
+  positive_class: HWT
+  decision_rule: score >= threshold
+  objective: best_f1
+  folds: 5
+  repeats: 5
+  random_state: 511
+  threshold_quantiles:
+  - 0.01
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.2
+  - 0.25
+  - 0.3
+  - 0.35
+  - 0.4
+  - 0.45
+  - 0.5
+  - 0.55
+  - 0.6
+  - 0.65
+  - 0.7
+  - 0.75
+  - 0.8
+  - 0.85
+  - 0.9
+  - 0.95
+  - 0.99
+  length_quantiles:
+  - 0.25
+  - 0.5
+  - 0.75
+  min_group_count: 30
+output:
+  report_dir: outputs/experiments/threshold_analysis/main/report

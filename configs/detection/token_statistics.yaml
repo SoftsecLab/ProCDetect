@@ -1,0 +1,24 @@
+name: token_statistics
+data_dir: datasets
+output_dir: outputs/results/token_statistics
+datasets:
+- arxiv
+- writing_prompt
+- xsum
+llms:
+- claude-3-5-sonnet-20241022
+- gpt-4o
+- gemini-2.5-flash
+- phi-4
+methods:
+- likelihood
+- rank
+- logrank
+- entropy
+- lrr
+scoring_model_name: EleutherAI/gpt-neo-2.7B
+text_num: 1000
+seed: 511
+device: cuda:0
+batch_size: 1
+model_paths: {}

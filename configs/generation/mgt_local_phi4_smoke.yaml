@@ -1,0 +1,19 @@
+name: mgt_local_phi4_smoke
+source_dir: datasets
+output_dir: outputs/generated_mgt/local/phi-4/smoke
+mode: local
+device: cuda:0
+domains:
+- arxiv
+text_num: 2
+quality:
+  mgt_min_word_ratio: 0.5
+  prompt_min_words: 5
+  max_attempts: 5
+local:
+  model_name: microsoft/phi-4
+  temperature: 0.7
+  max_new_tokens: 1024
+  torch_dtype: float16
+source_model: gpt-4o
+model_paths: {}
